@@ -1,0 +1,344 @@
+get_performance_history:
+  name: Get performance history
+  description: >-
+    Retrieves temperature, AC/PV runtime, energy and weekly AC usage history
+    from the official Gecko API. This is an on-demand action and is not polled.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      description: The configured Geyser Gecko Cloud hub to query.
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+
+get_timers:
+  name: Get timers
+  description: Retrieves all timers currently stored on the Gecko.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+
+set_timers:
+  name: Set timers
+  description: >-
+    Replaces every timer stored on the Gecko. Supply an empty list to clear all
+    timers. At most 10 timers are accepted. The m value uses quarter hours:
+    0=00, 1=15, 2=30 and 3=45 minutes.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    timers:
+      name: Timers
+      description: List of complete Gecko timer objects.
+      required: true
+      example:
+        - mon: 1
+          tue: 1
+          wed: 1
+          thur: 1
+          fri: 1
+          sat: 0
+          sun: 0
+          h: 6
+          m: 0
+          mode: TEMP_MANAGED
+          temp: 55
+      selector:
+        object:
+
+rs485_read_holding_registers:
+  name: RS485 read holding registers
+  description: >-
+    Reads holding registers from a device attached to the Gecko RS485 bus.
+    This expert action requires the register map of the attached device.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    starting_address:
+      name: Starting address
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    num_registers:
+      name: Number of registers
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 65535
+          mode: box
+    baud_rate:
+      name: Baud rate
+      required: false
+      example: 9600
+      selector:
+        number:
+          min: 1
+          mode: box
+    rs485_mode:
+      name: RS485 mode
+      description: Three-character serial mode, for example 8N1.
+      required: false
+      example: 8N1
+      selector:
+        text:
+
+rs485_write_single_register:
+  name: RS485 write single register
+  description: Writes one holding register on an attached RS485 device.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    starting_address:
+      name: Starting address
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    register_value:
+      name: Register value
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    baud_rate:
+      name: Baud rate
+      required: false
+      example: 9600
+      selector:
+        number:
+          min: 1
+          mode: box
+    rs485_mode:
+      name: RS485 mode
+      required: false
+      example: 8N1
+      selector:
+        text:
+
+rs485_write_multiple_registers:
+  name: RS485 write multiple registers
+  description: Writes a sequence of holding registers on an attached RS485 device.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    starting_address:
+      name: Starting address
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    register_values:
+      name: Register values
+      description: Ordered list of unsigned 16-bit register values.
+      required: true
+      example: [1234, 5678]
+      selector:
+        object:
+    baud_rate:
+      name: Baud rate
+      required: false
+      example: 9600
+      selector:
+        number:
+          min: 1
+          mode: box
+    rs485_mode:
+      name: RS485 mode
+      required: false
+      example: 8N1
+      selector:
+        text:
+
+rs485_write_raw:
+  name: RS485 write raw words
+  description: >-
+    Sends a raw Modbus function code and two data words. The official API does
+    limited validation; use only with the attached device's protocol details.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    function_code:
+      name: Function code
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    data_upper_word:
+      name: Upper data word
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    data_lower_word:
+      name: Lower data word
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 65535
+          mode: box
+    baud_rate:
+      name: Baud rate
+      required: false
+      example: 9600
+      selector:
+        number:
+          min: 1
+          mode: box
+    rs485_mode:
+      name: RS485 mode
+      required: false
+      example: 8N1
+      selector:
+        text:
+
+rs485_write_bytes:
+  name: RS485 write raw bytes
+  description: >-
+    Sends a Modbus function code and byte vector. The official API does limited
+    validation; use only with the attached device's protocol details.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    device_id:
+      name: Device ID
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    function_code:
+      name: Function code
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    data_bytes:
+      name: Data bytes
+      description: Ordered list of byte values from 0 to 255.
+      required: true
+      example: [0, 1, 2, 3, 4, 5]
+      selector:
+        object:
+    baud_rate:
+      name: Baud rate
+      required: false
+      example: 9600
+      selector:
+        number:
+          min: 1
+          mode: box
+    rs485_mode:
+      name: RS485 mode
+      required: false
+      example: 8N1
+      selector:
+        text:
+
+set_energy_limit:
+  name: Set GeckoSwitch energy limit
+  description: >-
+    Sets or clears the user energy limit on a GeckoSwitch. This endpoint is not
+    supported by every Gecko product.
+  fields:
+    config_entry_id:
+      name: Gecko hub
+      required: true
+      selector:
+        config_entry:
+          integration: geyser_gecko
+    kwh_limit:
+      name: Energy limit
+      description: Energy limit in kWh. Use 0 to disable the limit.
+      required: true
+      selector:
+        number:
+          min: 0
+          step: 0.1
+          mode: box
+          unit_of_measurement: kWh
+    clear:
+      name: Clear counter and limit
+      description: Clear the GeckoSwitch user energy limit instead of setting it.
+      required: true
+      default: false
+      selector:
+        boolean:

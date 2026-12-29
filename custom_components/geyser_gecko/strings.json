@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the official Geyser Gecko API",
+        "description": "Enter the personal API key issued by SevenLabs and your Gecko serial number.",
+        "data": {
+          "api_key": "API key",
+          "serial_number": "Gecko serial number"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update official Gecko API credentials",
+        "description": "Supply a valid personal API key and Gecko serial number. Existing v0.1 installations must complete this once.",
+        "data": {
+          "api_key": "API key",
+          "serial_number": "Gecko serial number"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the official Geyser Gecko API",
+      "invalid_auth": "The API key was rejected",
+      "unknown": "Unexpected API response"
+    },
+    "abort": {
+      "already_configured": "This Gecko is already configured",
+      "reauth_successful": "The official API credentials were updated"
+    }
+  }
+}
