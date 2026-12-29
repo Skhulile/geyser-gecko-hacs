@@ -78,11 +78,49 @@ it possible to inspect or manage timers stored on the controller itself.
 The RS485 actions are expert controls. Use them only with the
 register/protocol documentation for the attached device.
 
-## Installation with HACS (recommended)
+## First-time setup
 
-Prerequisites: a working Home Assistant installation with HACS installed and
-an authorised personal API key for your own Gecko controller, issued by SevenLabs.
-HACS only installs the community integration; it does not supply the API key.
+### 1. Request your API credentials
+
+Before installing, make sure your Gecko is connected to Wi-Fi and you can see its
+status in the official Geyser Gecko companion app. This integration connects to
+the cloud API; it does not pair a new controller to Wi-Fi.
+
+You need **two values** for each controller:
+
+| Home Assistant field | What to enter |
+|---|---|
+| **API key** | A personal API key issued by SevenLabs for your own Gecko controller. This is not your companion app password. |
+| **Gecko serial number** | The controller's compact, 12-character hexadecimal identifier (GSN), e.g. `a1b2c3d4e5f6` (fictional). |
+
+To request access, contact **SevenLabs' Geyser Gecko app support** at
+[jeans@sevenlabs.co.za](mailto:jeans@sevenlabs.co.za), the support email
+listed on the [official Geyser Gecko app page](https://play.google.com/store/apps/details?id=za.co.solargecko).
+Alternatively, use the [Geyser Gecko customer service contact](https://geysergecko.co.za/contact-us/).
+
+Ask for a **personal API key for Home Assistant integration**, and privately
+provide your own Gecko serial number so the support team can link the key to
+your controller. Find the serial near the QR code on the controller/packaging
+or in your device information where available. If you see a longer installation
+serial, ask support to confirm the compact identifier accepted by the API.
+Do not open electrical equipment to retrieve it.
+
+Suggested request:
+
+> Hello, I own a Geyser Gecko and would like to connect it to Home Assistant
+> using the community integration. Please issue a personal API key linked to
+> my controller. My Gecko serial number is [your GSN]. Thank you.
+
+The key is device-specific and must be provisioned by the support team; this
+repository cannot generate one. Support will advise on availability, approval
+and how the key will be delivered. If you own multiple controllers, request the
+appropriate key for each one. No app username, app password, separate login
+token, or API base URL is required in this integration.
+
+### 2. Install through HACS (recommended)
+
+Prerequisites: a working Home Assistant installation with
+[HACS installed and configured](https://www.hacs.xyz/docs/use/).
 
 [Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Skhulile&repository=geyser-gecko-hacs&category=integration)
 
@@ -91,31 +129,38 @@ Alternatively:
 1. In Home Assistant, open HACS and use the three-dot menu → Custom repositories.
 2. Add `https://github.com/Skhulile/geyser-gecko-hacs` and select **Integration**.
 3. Open **Geyser Gecko Cloud**, select Download, and restart Home Assistant.
-4. Open Settings → Devices & services → Add integration → Geyser Gecko Cloud.
-5. Enter your own key and serial, and verify status and temperatures before
-   enabling automations. Do not share your key or device identifier.
 
-HACS is a community package manager; this project is not part of Home
-Assistant Core or an official SevenLabs integration. Support is on a best-effort basis
-via this repository's issue tracker. Report API key provisioning and device issues
-to SevenLabs; report integration issues with redacted logs.
+### 3. Configure the integration
+
+1. Open **Settings → Devices & services → Integrations → Add integration**.
+2. Search for **Geyser Gecko Cloud** and select it.
+3. Enter the two values from Step 1: **API key** and **Gecko serial number**.
+   Uppercase letters are converted to lowercase; colons and hyphens are removed
+   automatically from the serial.
+4. Submit. The integration checks the key and retrieves the controller's status.
+5. Open the Gecko device and confirm that the temperature, cloud connection and
+   operating mode are correct before enabling or changing heating automations.
+
+If you already use v0.2.x with the same Home Assistant configuration, HACS
+installation or updates should reuse the existing config entry after restart.
+Do not create a duplicate entry. If the key is rejected, check that it is the
+latest key issued for that exact GSN and complete reauthentication if prompted.
+If the controller cannot be reached, check the official app and connectivity
+before reporting an integration problem.
 
 ### Manual installation (without HACS)
 
 1. Copy `custom_components/geyser_gecko` to Home Assistant's
    `/config/custom_components/` directory.
 2. Restart Home Assistant.
-3. Open **Settings → Devices & services → Add integration**.
-4. Search for **Geyser Gecko Cloud**.
-5. Enter the personal API key supplied by SevenLabs and the Gecko serial number.
+3. Follow Step 3 above to configure the integration.
 
-The Gecko serial expected by the official API is the lowercase identifier such
-as `a1b2c3d4e5f6`, not the longer installation serial printed elsewhere.
-Colon- or hyphen-separated forms are normalized automatically. The example is
-fictional; use the serial and personal API key issued for your own controller.
-Never share an API key, your real serial, Home Assistant `.storage` files,
-`secrets.yaml`, unredacted diagnostics, or backups. Each tester needs their own
-authorised key.
+HACS is a community package manager; this project is not part of Home Assistant
+Core or an official SevenLabs product. Support is provided on a best-effort
+basis through this repository's issue tracker. Contact the vendor for key
+provisioning and device issues; report integration issues with redacted logs.
+Never post API keys, real serial numbers, Home Assistant `.storage` files,
+`secrets.yaml`, unredacted diagnostics or backups in public GitHub issues.
 
 ### Upgrading from 0.1.3
 
