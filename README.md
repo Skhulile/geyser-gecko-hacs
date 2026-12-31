@@ -117,50 +117,48 @@ and how the key will be delivered. If you own multiple controllers, request the
 appropriate key for each one. No app username, app password, separate login
 token, or API base URL is required in this integration.
 
-### 2. Install through HACS (recommended)
+### 2. Install Geyser Gecko Cloud
 
-Prerequisites: a working Home Assistant installation with
-[HACS installed and configured](https://www.hacs.xyz/docs/use/).
+[Open Geyser Gecko Cloud in Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Skhulile&repository=geyser-gecko-hacs&category=integration)
 
-[Open in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Skhulile&repository=geyser-gecko-hacs&category=integration)
+If the link opens the project page, select **Install** in Marketplace or **Download** in HACS. Follow any restart prompt, then continue to Step 3. If the project doesn’t open, use the instructions for your version below.
 
-Alternatively:
+**Home Assistant 2026.11 or newer**
 
-1. In Home Assistant, open HACS and use the three-dot menu → Custom repositories.
-2. Add `https://github.com/Skhulile/geyser-gecko-hacs` and select **Integration**.
-3. Open **Geyser Gecko Cloud**, select Download, and restart Home Assistant.
+Use the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories). Do not install HACS separately.
+
+1. As a Home Assistant administrator, open **Settings → Marketplace → Add from link**.
+2. Paste `https://github.com/Skhulile/geyser-gecko-hacs` and select **Add**.
+3. Connect your GitHub account if prompted. Marketplace uses GitHub to download and update this custom integration. Your SevenLabs API key is only needed in Step 3.
+4. If asked for a type, select **Integration**, then **Add**.
+5. Open **Geyser Gecko Cloud**, select **Install** and restart Home Assistant if prompted.
+
+**Home Assistant 2026.10 or earlier with HACS**
+
+1. Open **HACS → ⋮ → Custom repositories**.
+2. Paste `https://github.com/Skhulile/geyser-gecko-hacs`, select **Integration**, then **Add**.
+3. Open **Geyser Gecko Cloud**, select **Download** and restart Home Assistant.
 
 ### 3. Configure the integration
 
-1. Open **Settings → Devices & services → Integrations → Add integration**.
-2. Search for **Geyser Gecko Cloud** and select it.
-3. Enter the two values from Step 1: **API key** and **Gecko serial number**.
-   Uppercase letters are converted to lowercase; colons and hyphens are removed
-   automatically from the serial.
-4. Submit. The integration checks the key and retrieves the controller's status.
-5. Open the Gecko device and confirm that the temperature, cloud connection and
-   operating mode are correct before enabling or changing heating automations.
+**Already using v0.2.x?** Keep your existing entry. You don’t need to add the same controller again when moving from HACS to Marketplace.
 
-If you already use v0.2.x with the same Home Assistant configuration, HACS
-installation or updates should reuse the existing config entry after restart.
-Do not create a duplicate entry. If the key is rejected, check that it is the
-latest key issued for that exact GSN and complete reauthentication if prompted.
-If the controller cannot be reached, check the official app and connectivity
-before reporting an integration problem.
+1. If setup didn’t open automatically, go to **Settings → Devices & services → Integrations → Add integration** and select **Geyser Gecko Cloud**.
+2. Enter the **API key** and **Gecko serial number (GSN)** from Step 1. The integration converts the serial to lowercase and removes colons and hyphens automatically.
+3. Select **Submit**. The integration checks the key and retrieves the controller’s status.
+4. Check the water temperature, cloud connection and operating mode on the Gecko device page before enabling or changing heating automations.
 
-### Manual installation (without HACS)
+If the key is rejected, check that it’s the latest key issued for that exact GSN and reauthenticate if prompted. If the controller can’t be reached, check the official app and your internet connection first.
 
-1. Copy `custom_components/geyser_gecko` to Home Assistant's
-   `/config/custom_components/` directory.
+### Manual installation
+
+1. Copy the `custom_components/geyser_gecko` folder into `/config/custom_components/`.
 2. Restart Home Assistant.
-3. Follow Step 3 above to configure the integration.
+3. Follow Step 3 above.
 
-HACS is a community package manager; this project is not part of Home Assistant
-Core or an official SevenLabs product. Support is provided on a best-effort
-basis through this repository's issue tracker. Contact the vendor for key
-provisioning and device issues; report integration issues with redacted logs.
-Never post API keys, real serial numbers, Home Assistant `.storage` files,
-`secrets.yaml`, unredacted diagnostics or backups in public GitHub issues.
+This community integration is not part of Home Assistant Core or an official SevenLabs product. Contact SevenLabs for API keys and device issues. For integration issues, use this repository’s issue tracker. Support is provided on a best-effort basis.
+
+Never post API keys, real serial numbers, Home Assistant `.storage` files, `secrets.yaml`, unredacted diagnostics or backups in public GitHub issues.
 
 ### Upgrading from 0.1.3
 
